@@ -8,19 +8,19 @@ I’ve created zine (booklet) versions of some of my article series below for an
 
 ### Choose Your Own Utopia
 
-[Read eBook](Choose-Your-Own-Utopia-A5-Read.pdf) (28 pages) | Print Booklets - [A4](Imposed/Choose-Your-Own-Utopia-A4-Imposed.pdf) | [U.S. Letter](Imposed/Choose-Your-Own-Utopia-Letter-Imposed.pdf) | [Original Article](https://peacefulrevolutionary.substack.com/p/choose-your-own-utopia) | [Playable version](https://hnrjx4f6.play.borogove.io/)
+[Read eBook](Choose-Your-Own-Utopia-A5-Read.pdf) (28 pages) | Print Booklets - [A4](Imposed/Choose-Your-Own-Utopia-A4-Imposed.pdf) | [U.S. Letter](Imposed/Choose-Your-Own-Utopia-Letter-Imposed.pdf) | [Original Article](https://peacefulrevolutionary.substack.com/p/choose-your-own-utopia) | [Playable version](https://anardocs.github.io/AnarDistro/Free-Society/Interactive/Choose-Your-Own-Utopia.html)
 
 What would a better world look like to you? What would it feature? What would it be free from? What kind of people would be part of it? It can be fun to imagine an ideal vision of the future, and there are probably as many variations of what that looks like as there are people who might try to envision it. Here you will find a series of passages linked by choices that lead to different ideals. It is an imperfect attempt to gauge the kinds of values people have and where those lead as far as political ideologies and their consequences go.
 
 ### Resist The Ring
 
-[Read eBook](Resist-The-Ring-A5-Read.pdf) (36 pages) | Print Booklets - [A4](Imposed/Resist-The-Ring-A4-Imposed.pdf) | [U.S. Letter](Imposed/Resist-The-Ring-Letter-Imposed.pdf) | [Original Articles](https://peacefulrevolutionary.substack.com/p/can-you-resist-the-ring) | [Playable version](https://4wkhggkk.play.borogove.io/)
+[Read eBook](Resist-The-Ring-A5-Read.pdf) (36 pages) | Print Booklets - [A4](Imposed/Resist-The-Ring-A4-Imposed.pdf) | [U.S. Letter](Imposed/Resist-The-Ring-Letter-Imposed.pdf) | [Original Articles](https://peacefulrevolutionary.substack.com/p/can-you-resist-the-ring) | [Playable version](https://anardocs.github.io/AnarDistro/Free-Society/Interactive/Resist-The-Ring.html)
 
 Can You Resist The Power Of The One Ring? This is a character test, a set of choices that determine what kind of person you might have been when faced with the temptation to wield the one ring of power from J.R.R. Tolkien’s Lord Of The Rings. With each choice you will learn more about what Tolkien was trying to teach the world about the costs of power over others and the dangers of using it.
 
 ### Are You An Anarchist?
 
-[Read eBook](Anarchist-Zine-A5-Single.pdf) (40 pages) | Print Booklets - [A4](Imposed/Anarchist-Zine-Imposed-A4.pdf) | [Original Articles](https://peacefulrevolutionary.substack.com/p/are-you-an-anarchist-a-test) | [Interactive web version](https://s8srw58h.play.borogove.io/)
+[Read eBook](Anarchist-Zine-A5-Single.pdf) (40 pages) | Print Booklets - [A4](Imposed/Anarchist-Zine-Imposed-A4.pdf) | [Original Articles](https://peacefulrevolutionary.substack.com/p/are-you-an-anarchist-a-test) | [Interactive web version](https://anardocs.github.io/AnarDistro/Free-Society/Interactive/Are-You-An-Anarchist.html)
 
 This is an expanded interactive version of David Graeber’s article, adapted into a choose your own anarchism game. Additional paths and texts were added for context. There is an interactive web version, and the zine version has an extra questions section. There’s no pass or fail mark in this test. It is as accurate as you are honest about the answers.
 

@@ -1,0 +1,691 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Are You An Anarchist?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap">
+<style>
+/* Layout: one pamphlet column under a sticky masthead with progress; answers are hard-edged blocks, side notes open as a sheet. */
+:root{
+  --paper:#ECEEE9;
+  --paper-2:#E0E3DB;
+  --ink:#15171E;
+  --ink-soft:#4B505D;
+  --blue:#2437C8;
+  --on-blue:#FFFFFF;
+  --pink:#FFA3C7;
+  --line:#B4B9AE;
+  --f-display:'Archivo','Arial Black',Impact,sans-serif;
+  --f-body:'Source Serif 4',Georgia,'Times New Roman',serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  --gutter:1rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#14161D; --paper-2:#1E212B; --ink:#ECEDE6; --ink-soft:#A8ACB9;
+    --blue:#8E9CFF; --on-blue:#0E1030; --pink:#7A2F51; --line:#363A48;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#14161D; --paper-2:#1E212B; --ink:#ECEDE6; --ink-soft:#A8ACB9;
+  --blue:#8E9CFF; --on-blue:#0E1030; --pink:#7A2F51; --line:#363A48;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:1.0625rem;line-height:1.6;margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+/* masthead */
+.mast{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:3px solid var(--ink)}
+.mast__in{max-width:46rem;margin:0 auto;padding-inline:var(--gutter)}
+.mast__row{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;padding-block:.65rem .5rem}
+.mast__title{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;margin:0}
+.mast__where{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.06em;color:var(--ink-soft)}
+.progress{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;padding-bottom:.65rem}
+.seg{height:.7rem;border:0;padding:0;background:var(--line);cursor:pointer}
+.seg:disabled{cursor:default}
+.seg.is-done{background:var(--ink)}
+.seg.is-cur{background:var(--blue)}
+
+/* page */
+main{max-width:46rem;margin:0 auto;padding-inline:var(--gutter);padding-block:2rem 5rem}
+.eyebrow{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 .75rem}
+.display{font-family:var(--f-display);font-stretch:118%;font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+h1.display{font-size:clamp(2.2rem,9vw,3.9rem);text-transform:uppercase;letter-spacing:-.01em}
+.q{font-family:var(--f-display);font-stretch:108%;font-weight:700;font-size:clamp(1.4rem,4.6vw,2rem);line-height:1.2;margin:0;text-wrap:balance}
+.q:focus,.display:focus{outline:none}
+.lede{font-size:1.25rem;line-height:1.5;margin:1.25rem 0 0;max-width:36rem}
+.prose{display:grid;gap:1rem;max-width:65ch;margin-top:1.25rem}
+.prose p,.passage p{margin:0}
+.small{font-family:var(--f-mono);font-size:.78rem;line-height:1.55;color:var(--ink-soft);max-width:60ch}
+.hint{margin:1.5rem 0 0;color:var(--ink-soft);font-style:italic;max-width:50ch}
+
+.options{display:grid;gap:.7rem;margin-top:1.6rem}
+.opt{display:grid;gap:.1rem;text-align:left;width:100%;background:var(--paper);border:2px solid var(--ink);padding:.7rem .95rem;cursor:pointer}
+.opt__label{font-family:var(--f-display);font-stretch:118%;font-weight:800;font-size:1.1rem;text-transform:uppercase;letter-spacing:.02em}
+.opt__sub{font-size:.98rem;opacity:.85}
+.opt:hover{box-shadow:4px 4px 0 var(--ink)}
+.opt[aria-pressed="true"]{background:var(--ink);color:var(--paper);box-shadow:5px 5px 0 var(--blue)}
+
+.reply{margin-top:2.25rem;border-top:2px solid var(--ink);padding-top:1.1rem;scroll-margin-top:calc(var(--mast-h,6rem) + .75rem)}
+.passage{display:grid;gap:1.05rem;max-width:65ch;font-size:1.125rem}
+.term{background:linear-gradient(to top,var(--pink) 0 42%,transparent 42%);border:0;padding:0 .08em;font:inherit;color:inherit;cursor:pointer;text-align:inherit}
+.term:hover{background:var(--pink)}
+
+.asks{margin-top:2rem}
+.asks__label{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;margin:0 0 .25rem}
+.asklist{list-style:none;margin:0;padding:0}
+.ask{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:.75rem .1rem;cursor:pointer;font-weight:600;line-height:1.35}
+.ask::after{content:"+";font-family:var(--f-mono);font-weight:500}
+.ask:hover{background:var(--paper-2)}
+
+.nav{display:flex;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-top:2.5rem}
+.btn{font-family:var(--f-display);font-stretch:112%;font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em;background:var(--paper);border:2px solid var(--ink);padding:.8rem 1.15rem;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+.btn:hover:not(:disabled){transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.btn--primary{background:var(--blue);color:var(--on-blue)}
+.btn:disabled{opacity:.45;cursor:default;box-shadow:none}
+
+/* side-note sheet */
+.sheet{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,12,20,.58)}
+.sheet__panel{background:var(--paper);color:var(--ink);border:3px solid var(--ink);width:min(100%,38rem);max-height:86dvh;overflow:auto;padding:1.1rem var(--gutter) calc(1.5rem + env(safe-area-inset-bottom,0px))}
+.sheet__top{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.75rem}
+.sheet__tag{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;background:var(--pink);padding:0 .4rem}
+.sheet__btns{display:flex;gap:.5rem}
+.mini{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;background:var(--paper);border:2px solid var(--ink);padding:.35rem .7rem;cursor:pointer}
+.sheet__title{font-family:var(--f-display);font-stretch:112%;font-weight:800;font-size:1.5rem;line-height:1.15;margin:0 0 .9rem;text-wrap:balance}
+.sheet__body{display:grid;gap:.9rem}
+.sheet__body p{margin:0}
+.sheet .asks{margin-top:1.5rem}
+@media (min-width:640px){.sheet{align-items:center;padding:1rem}.sheet__panel{padding-bottom:1.5rem}}
+@media (prefers-reduced-motion:no-preference){
+  .sheet__panel{animation:rise .18s ease-out}
+  @keyframes rise{from{transform:translateY(14px);opacity:.6}to{transform:none;opacity:1}}
+}
+
+/* second look */
+.rethink{margin-top:2rem;border:2px solid var(--ink);padding:1rem var(--gutter) 1.1rem;background:var(--paper-2)}
+.rethink__q{font-family:var(--f-display);font-stretch:108%;font-weight:700;font-size:1.15rem;line-height:1.25;margin:0;text-wrap:balance}
+.rethink .options{grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));margin-top:1rem}
+.rethink .opt{background:var(--paper)}
+.rethink .opt[aria-pressed="true"]{background:var(--ink)}
+
+/* score */
+.score{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;margin:.25rem 0 0}
+.score__n{font-family:var(--f-display);font-stretch:125%;font-weight:900;font-size:clamp(4rem,19vw,7.5rem);line-height:.95;letter-spacing:-.02em}
+.score__t{font-family:var(--f-display);font-stretch:118%;font-weight:800;font-size:clamp(1.3rem,5vw,2rem);text-transform:uppercase}
+.meter{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:1rem;max-width:30rem}
+.meter i{display:block;height:.9rem;background:var(--line);position:relative;overflow:hidden}
+.meter i b{position:absolute;inset:0 auto 0 0;background:var(--blue)}
+
+/* result */
+.recap{list-style:none;margin:1.5rem 0 0;padding:0;border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:1fr auto;gap:.25rem 1rem;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:.75rem .1rem;cursor:pointer}
+.row:hover{background:var(--paper-2)}
+.row__q{font-weight:600}
+.row__a{grid-column:1;color:var(--ink-soft);font-size:.95rem}
+.chip{grid-column:2;grid-row:1 / span 2;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;border:2px solid var(--ink);padding:.15rem .5rem}
+.chip--with{background:var(--blue);color:var(--on-blue);border-color:var(--blue)}
+.chip--against{background:var(--ink);color:var(--paper)}
+.reading{display:grid;gap:.4rem;padding-left:1.1rem;margin:1rem 0 0;max-width:65ch}
+</style>
+
+<header class="mast">
+  <div class="mast__in">
+    <div class="mast__row">
+      <p class="mast__title">Are you an anarchist?</p>
+      <span class="mast__where" id="where">Start</span>
+      <button class="mini" id="themeBtn" type="button" data-act="theme"></button>
+          </div>
+    <div class="progress" id="progress"></div>
+  </div>
+</header>
+<main id="main"></main>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet__panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"></div>
+</div>
+
+<script>
+/* ---------- side notes (pop-ups) ---------- */
+const P = {
+  meaning:{t:"What does ‘anarchist’ mean?",b:[
+    "The word comes from the Greek *anarkhos*, ‘without a ruler’. It doesn’t mean without order. It means order that people make among themselves, with nobody holding the power to command them or force them.",
+    "‘Anarchism’ also means a society with no bosses, landlords or states, where land, workplaces and the things we make are held in common and shared out according to need."]},
+  selforg:{t:"How would anarchists organise?",b:[
+    "A group of people working out for themselves how to get something done, with no boss giving orders. We see this in picnics or pot lucks in which everyone brings food and shares it, or any activities that friends and extended families decide to do together. Most of daily life already runs this way. Anarchists ask why couldn’t everything work this way."]},
+  police:{t:"Do anarchists want no police at all?",b:[
+    "Most anarchists want to abolish the police as a separate body with the power to use force on everyone else. They don’t want to abolish safety or enable dangerous people. The alternatives they suggest are neighbours, community groups and trained people who answer to the people they serve, plus a hard look at what causes harm in the first place: poverty, desperation, and unreasonable restrictions."],more:["harm"]},
+  lifeboat:{t:"What if the stakes were higher?",b:[
+    "What about a flood, a fire or a food shortage? Writers who study disasters, such as Rebecca Solnit in *A Paradise Built in Hell* or Rutger Bregman in *Humankind*, found that people mostly help each other first. Neighbours dig each other out and share food before officials arrive. Panic and looting are much rarer than films suggest. Bad behaviour does happen, but much of it comes from fear that there won’t be enough."]},
+  "queue-culture":{t:"Is queueing just a British habit?",b:[
+    "Partly. Queueing manners differ a lot from country to country, and in some places people crowd forward and nobody minds because everyone expects it. Nobody writes the rules down or enforces them. Each place works its own out and almost everyone follows them. The British queue is one example of that, not the only one."]},
+  pressure:{t:"Isn’t peer pressure an inevitable kind of control?",b:[
+    "Yes, greed, jealousies and bullying are human traits which exist across all cultures, to a greater or lesser extent based on how much they are enabled, rewarded, or discouraged. But they are rarely completely eliminated.",
+    "The difference is who holds the power. A negative remark from a stranger, someone refusing to share, or unwanted attention is something we might all experience. When it comes from someone without power over us, we can more easily walk away from it. However, a police officer or a boss has power that comes with enforcement or negative consequences. Anarchists don’t want to see a few people have greater power and force over many others."]},
+  harm:{t:"What about someone who hurts people?",b:[
+    "There’s no perfect answer, especially after harm has occurred. We should start by stopping the harm, which may mean keeping a person away from the one they’re hurting. Then we need to ask what needs to be done to keep the person harmed safe and help them heal, and what the community can do to be a safer place, including helping prevent situations escalating to that point earlier."],more:["rj"]},
+  rj:{t:"What are anarchist alternatives to prison? Restorative and transformative justice",b:[
+    "We need approaches that treat a crime as harm done to people and relationships, not only as a law broken. A meeting brings together the person who did harm, the person harmed (where safe to do so) and others affected, and they try to agree what repair looks like. Transformative versions also ask what in the community allowed the harm, and work on that."]},
+  voluntary:{t:"What is voluntary association?",b:[
+    "It is a group you choose to join, run by the people who take part. If you can leave without being punished or left hungry, it’s voluntary. A choir passes this test. A job where leaving means losing your income and your home would not."],more:["wage-labour"]},
+  "consensus-slow":{t:"Doesn’t deciding together take forever?",b:[
+    "Sometimes, it does take longer. Groups that work well keep meetings for the big decisions and hand daily jobs to whoever is doing them. Many use consensus, where a proposal goes ahead when nobody has a serious objection, and fall back on a vote when time is short. A boss giving orders is faster, until the orders are wrong and nobody dares say so, and the consequences are much worse."]},
+  "wage-labour":{t:"What is wrong with wage labour?",b:[
+    "Wage labour, working in exchange for a wage, doesn’t guarantee a certain standard of living, doesn’t give the worker any say over their work conditions, and doesn’t give the worker a share of the ownership or the profit they create through their labour.",
+    "When you have no way to eat except by selling your hours, agreeing to work for a boss is hardly a free choice. A society built on common needs being met by common means would give everyone direct access to land, tools and food."],more:["commons"]},
+  commons:{t:"Why do anarchists oppose privatised property? The commons & enclosure",b:[
+    "The commons is land, water, buildings and tools that belong to everyone who uses them and are looked after by them, instead of being owned by a landlord or a company. In England, villagers once grazed animals, gathered firewood, grew food and sometimes lived on common land.",
+    "Over several centuries it was fenced off and turned into private property, stolen from the peasants who relied upon it to survive. That process is called enclosure. Many anarchists see it as the start of the modern economy, because people with no land have to sell their time to survive."]},
+  "why-boss":{t:"Don’t bosses do useful work?",b:[
+    "Some of what managers do is real work: planning, ordering, scheduling, and dealing with challenges with people and resources. Anarchists don’t think that work disappears. They think it can be done by people in the team, in rotation or by those the team chooses and can replace, instead of by a person who holds the right to give orders. What matters is who holds the power."]},
+  powercorrupts:{t:"Does power really corrupt?",b:[
+    "Power tends to corrupt and absolute power corrupts absolutely. The Berkeley psychologist Dacher Keltner has run experiments where people given power over others became more self-serving and less alert to how others felt. Whatever their original intentions may have been, those in power are blinkered, they look narrowly from the top down, unable to see or address individual needs – except their own."]},
+  vote:{t:"Can’t we just vote better people in?",b:[
+    "People try, again and again, and some good people do get elected. They walk into institutions shaped by party discipline, donors, lobbyists, civil servants and the next election, and the institution usually changes them more than they change it.",
+    "Many anarchists won’t tell you how to vote. They point out that most of what has lasted, such as the weekend, the eight-hour day and votes for women, was won by people organising, and that voting alone never delivered them."]},
+  capitalism:{t:"What do we mean by capitalism?",b:[
+    "Capitalism is an economic system where land, factories, offices and tools (capital) are owned by a small group, and everyone else sells their working time to them for a wage. The owners keep the profit. It is not markets or exchange, it isn’t trade, or buying and selling. It is the system where a few hold and restrict access to capital."]},
+  hours:{t:"How many hours would we really need to work in an anarchist world?",b:[
+    "Anthropologist {{graeber|David Graeber}} gives a list of jobs that could go, including telemarketers, lawyers, financial analysts, public relations experts, insurers, bureaucrats and politicians. He calls the extreme cases of useless work ‘bullshit jobs’, and a 2015 YouGov survey found that 37% of British workers said their own job made no meaningful contribution to the world.",
+    "We propose removing most of those jobs, sharing the remaining work among everyone, and pointing scientific effort at dull or dangerous tasks instead of weapons or stock trading. The working day could shrink a long way. Four hours a day? Less? Nobody knows, because nobody is allowed to run the test."]},
+  "without-state":{t:"Did people really live without governments?",b:[
+    "Yes, for most of human history, and some still do. Anthropologists such as Christopher Boehm (*Hierarchy in the Forest*) have studied societies that kept order without rulers through customs, shunning and argument, with nobody holding a monopoly on force.",
+    "They weren’t paradises. They still had quarrels like every society, but they had clever ways of stopping would-be bosses, such as mocking anyone who boasted, refusing to follow them, and in the last resort sending them away."]},
+  "what-instead":{t:"What would replace the systems we use now?",b:[
+    "Anarchists propose that the things everyone needs, such as land, housing, energy and workplaces, are held in common and run by the people who use them, with delegates coordinating between groups. Goods are shared according to need instead of sold for profit. There’s enough for everyone once we stop wasting so much of it on making profit."],more:["commons", "blueprint"]},
+  lazy:{t:"What about people who don’t want to work?",b:[
+    "First, plenty of people work hard now at jobs that don’t need doing, and plenty don’t get paid for work that does, such as parenting, caring and volunteering. Second, if the work is shared out and the hours are short, a few people doing less than their share costs very little, and far less than the machinery of policing and means-testing needed to find them. Most people want to be useful. Ask any retired person who has taken up volunteering."]},
+  mutualaid:{t:"What do anarchists do to help people now? What is mutual aid?",b:[
+    "People helping each other because there’s a need, with no payment and no charity involved. A whip-round for a neighbour who’s ill, soup kitchens, the street groups that got shopping to isolated people during Covid. {{kropotkin|Peter Kropotkin}} argued in *Mutual Aid* (1902) that cooperation matters as much as competition in how species survive. Anarchists want a society where it’s the main way we get things done."]},
+  competition:{t:"Isn’t competition natural?",b:[
+    "People compete over games, jokes and jobs they love, and anarchists don’t want a world without rivalry. Their objection is to forced competition over the things you need to live, such as a home, food and medical care. Whether people are naturally competitive or cooperative is argued over, and the evidence shows both. That’s why the arrangements matter. They decide which side gets fed."]},
+  hobbes:{t:"Thomas Hobbes",b:[
+    "A seventeenth-century English philosopher. In *Leviathan* (1651), written during the English Civil War, he argued that without a sovereign to keep people in awe, life would be a war of all against all, 'nasty, brutish and short'. Much everyday thinking about why we need a state still follows his argument.",
+    "Anarchists answer that people cooperated without rulers for most of history, and that rulers have caused plenty of the wars Hobbes feared."]},
+  "born-to-lead":{t:"Isn’t some inequality natural?",b:[
+    "People differ in strength, talent and temperament, and nobody denies it. The step anarchists reject is the jump from ‘this person is better at something’ to ‘this person should have power over everything’. A brilliant surgeon is no better than anyone else at deciding how your street should be run."]},
+  expertise:{t:"Don’t experts know better?",b:[
+    "Often, and anarchists are happy to listen to them. The nineteenth-century Russian anarchist Mikhail Bakunin said that on the matter of boots he’d defer to the bootmaker, and on houses to the architect. That kind of authority is earned and can be withdrawn. What anarchists object to is power you can’t refuse."]},
+  federation:{t:"How can people organise at scale without rulers? What is federation?",b:[
+    "Anarchists use federation, a way of linking groups without a boss in the middle. Each group, whether a workplace, a street or a village, decides its own concerns. For anything bigger, groups send delegates to a wider meeting. Delegates carry their group’s views there and carry back what was agreed. They can be replaced at any time and usually serve for a short period.",
+    "The result looks like a connected web of agreements instead of a top-down pyramid of commands. When groups disagree and no compromise is possible, the usual answer is that each does it their own way, or a wider meeting hears both sides."]},
+  barcelona:{t:"What happened in Barcelona in 1936?",b:[
+    "When army officers launched a coup in Spain in July 1936, workers in Barcelona, many of them members of the anarcho-syndicalist union CNT, fought it off and took over much of the city's industry. Committees of workers ran the trams, buses, power supply and many factories, and farm collectives spread across Aragon and elsewhere.",
+    "They did it in the middle of a civil war, with shortages and pressure from every side, and not without argument or mistakes. The experiment was crushed in stages, first by rival left-wing parties and the Republican government, then by Franco's forces. George Orwell, who fought there, describes the city's atmosphere in *Homage to Catalonia*."]},
+  nhs:{t:"Did anarchists have anything to do with the NHS?",b:[
+    "Not directly. But the NHS grew partly out of mutual aid schemes. The Tredegar Medical Aid Society, set up by South Wales workers who paid in a few pence a week for medical care, was a model Aneurin Bevan knew well before he led the creation of the NHS.",
+    "Anarchists would defend the care and ask who should run it: its staff and patients, or ministers and managers."]},
+  blueprint:{t:"Why is there no specific blueprint?",b:[
+    "Blueprints are what rulers and owners hand down to others to carry out. Anarchists argue that people will work out their own arrangements, that these will differ from place to place, and that any single plan would be wrong somewhere."]},
+  kropotkin:{t:"Peter Kropotkin",b:[
+    "A Russian geographer and anarchist (1842–1921). In *The Conquest of Bread* (1892) he argued that there is enough for everyone once we stop wasting so much of it on making profit. In *Mutual Aid* (1902) he argued that cooperation matters as much as competition in how species survive."]},
+  graeber:{t:"David Graeber",b:[
+    "An anthropologist and anarchist (1961–2020) who wrote *Debt*, *Bullshit Jobs* and *Fragments of an Anarchist Anthropology*. This quiz is adapted from his article ‘Are You An Anarchist? The Answer May Surprise You!’."]}
+
+};
+
+/* ---------- questions ---------- */
+const QUESTIONS = [
+{
+ id:"queue", short:"Queueing", topic:"Everyday actions",
+ q:"If there’s a line to get on a crowded bus, do you wait your turn and refrain from elbowing your way past others even in the absence of police?",
+ options:[
+  {key:"yes",label:"Yes",sub:"I’ll wait my turn",align:"with",
+   text:[
+    "If you answered ‘yes’, then you are used to acting like an Anarchist! The most basic Anarchist principle is {{selforg|self-organisation}}: the assumption that human beings do not need to be threatened with prosecution in order to be able to come to reasonable understandings with each other, or to treat each other with dignity and respect.",
+    "Everyone believes they are capable of behaving reasonably themselves. If they think laws and police are necessary, it is only because they don’t believe that other people are. But if you think about it, don’t those people all feel exactly the same way about you?",
+    "Anarchists argue that almost all the anti-social behaviour which makes us think it’s necessary to have {{police|armies, police, prisons, and governments}} to control our lives, is actually caused by the systematic inequalities and injustice those armies, police, prisons and governments make possible. It’s all a vicious circle.",
+    "If people are used to being treated like their opinions do not matter, they are likely to become angry and cynical, even violent – which of course makes it easy for those in power to say that their opinions do not matter. Once they understand that their opinions really do matter just as much as anyone else’s, they tend to become remarkably understanding.",
+    "To cut a long story short: Anarchists believe that for the most part it is power itself, and the effects of power, that make people stupid and irresponsible."],
+   asks:["selforg", "lifeboat", "queue-culture"]},
+  {key:"no",label:"No",sub:"I’d push ahead, or I think plenty of others would",align:"against",
+   text:[
+    "Fair enough. Try a test. How many bus stops have a police officer standing at them? Almost none, and yet most queues form and hold.",
+    "A queue is kept in order by glances, tutting, a raised eyebrow and the knowledge that you’d be doing the same to someone else. Nobody is in charge.",
+    "If you think you’d push in, would you do it every time, to anyone? The mother with a pushchair? The man with the walking stick? Most people who say ‘I’d push’ mean ‘on a bad day, when I’m desperate’. Anarchists would say that tells you about the day, and the system that produces such days, more than it tells you about yourself."],
+   asks:["pressure", "lifeboat", "police"]},
+  {key:"unsure",label:"Not sure",sub:"It depends on the day",align:"open",
+   text:[
+    "Most of us queue when we’re calm, when there’s room for everybody and when we trust the bus will turn up. We get shorter-tempered when it’s raining, the bus is late and we’re sure there won’t be enough seats.",
+    "Anarchists take that seriously. They don’t say people are saints. They say behaviour follows conditions, and conditions can be changed with enough buses, enough homes, enough food, enough free time, so that fewer situations turn into a scramble.",
+    "If circumstances shape how we treat each other, who gets to decide them?"],
+   asks:["lifeboat", "pressure"]}
+ ]
+},
+{
+ id:"groups", short:"Clubs and groups", topic:"Everyday actions",
+ q:"Are you a member of (or are aware of) a club or sports team or any other voluntary organisation (such as a choir) where decisions are not imposed by one leader but made on the basis of general consent?",
+ options:[
+  {key:"yes",label:"Yes",sub:"I’ve been in or know of such groups",align:"with",
+   text:[
+    "If you answered ‘yes’, then you belong to an organisation which works on anarchist principles! Another basic Anarchist principle is {{voluntary|voluntary association}}. This is simply a matter of applying democratic principles to ordinary life. The only difference is that Anarchists believe it should be possible to have a society in which everything could be organised along these lines, all groups based on the free consent of their members, and therefore, that all top-down, military styles of organisation like armies or bureaucracies or large corporations, based on chains of command, would no longer be necessary.",
+    "Perhaps you don’t believe that would be possible. Perhaps you do. But every time you reach an agreement by {{consensus-slow|consensus}}, rather than threats, every time you make a voluntary arrangement with another person, come to an understanding, or reach a compromise by taking due consideration of the other person’s particular situation or needs, you are being an Anarchist – even if you don’t realise it.",
+    "Anarchism is just the way people act when they are free to do as they choose, and when they deal with others who are equally free – and therefore aware of the responsibility to others that entails. This leads to another crucial point: that while people can be reasonable and considerate when they are dealing with equals, human nature is such that they cannot be trusted to do so when given power over others. Give someone such power, they will almost invariably abuse it in some way or another."],
+   asks:["voluntary", "consensus-slow", "wage-labour"]},
+  {key:"no",label:"No",sub:"I don’t think that works",align:"open",
+   text:[
+    "Plenty of people haven’t. But look at your week. Is there a friendship group that decides together where to eat, a household that shares out the chores, a WhatsApp chat that sorts out a birthday present? Most of those run on agreement, and nobody is boss.",
+    "Now look at the places where you can’t say that. Work is the big one. For most of us, most waking hours are spent in an organisation with a boss, a manager above the boss, and a chain of command stretching up out of sight. Nobody voted for it. We joined because we needed the wage.",
+    "Anarchists notice that the places where decisions come down from above are often the places where people feel least free."],
+   asks:["wage-labour", "why-boss"]},
+  {key:"unsure",label:"Not sure",sub:"Only aware of friends and family acting like this",align:"open",
+   text:[
+    "Families, friendship groups and shared houses count. So does a pub quiz team, a parents’ WhatsApp group or a street that organises a party for a special occasion. Look closely and you’ll find decisions made by talk, compromise and give and take, with nobody giving orders.",
+    "Anarchists would add that these are usually the groups people like best.",
+    "The open question is whether that way of working could stretch beyond friends, to a workplace or a town. The next few questions get closer to it."],
+   asks:["consensus-slow", "voluntary"]}
+ ]
+},
+{
+ id:"politicians", short:"Politicians", topic:"Beliefs about society",
+ q:"Do you believe that most politicians are selfish, egotistical swine who don’t really care about the public interest?",
+ options:[
+  {key:"yes",label:"Yes",sub:"Mostly, yes",align:"with",
+   text:[
+    "If you answered ‘yes’, then you subscribe to the Anarchist critique of today’s society – at least, in its broadest outlines. Anarchists believe that power corrupts and those who spend their entire lives seeking power are the very last people who should have it."],
+   asks:["vote", "powercorrupts", "without-state"]},
+  {key:"no",label:"No",sub:"Most of them mean well",align:"against",
+   text:[
+    "Anarchists would agree with part of that. Many people go into politics because they want to help, and meeting one in person you often find them likeable and sincere.",
+    "The anarchist complaint is about the job, not the people. The job gives a few people power over millions, and over time it rewards the ones willing to make deals, break promises and put the party first. Good people go in, and the work wears them down or pushes them into bad decisions.",
+    "So you can think most politicians mean well and still ask whether anyone should hold that much power over other people’s lives."],
+   asks:["powercorrupts", "vote"]},
+  {key:"unsure",label:"Not sure",sub:"I don’t follow politics closely enough to know",align:"open",
+   text:[
+    "Tuning out is a reasonable response when decisions are made far away by people you’ll never meet.",
+    "Try a small test. Think of the last promise a politician made to you that was kept in full. Now think of the last one that was broken or quietly dropped. Neither proves anything, but notice which one came to mind faster.",
+    "Anarchists would say the distance is part of the problem. The further a decision sits from the people it affects, the less they can influence it, and the less reason they have to pay attention."],
+   asks:["vote", "powercorrupts"]}
+ ]
+},
+{
+ id:"economy", short:"The economy", topic:"Beliefs about society",
+ q:"Do you think we live under an economic system that is stupid and unfair?",
+ before:["Anarchists believe that our present economic system is more likely to reward people for selfish and unscrupulous behaviour than for being decent, caring human beings. Most people feel that way. The only difference is that most people don’t think anything can be done about it – or at least, as the faithful servants of the powerful always insist, anything that won’t make things even worse.", "But what if that weren’t true?", "And is there really any reason to believe this? When you can actually test them, most of the usual predictions about what would happen without states or {{capitalism|capitalism}} turn out to be entirely untrue."],
+ options:[
+  {key:"yes",label:"Yes",sub:"It is",align:"with",
+   text:[
+    "Anarchists agree, and so do most people. The real question is whether anything can be done about it.",
+    "For thousands of years people lived without governments. In many parts of the world people live outside of the control of governments today. They do not all kill each other. Mostly they just get on about their lives the same as anyone else would.",
+    "Of course, in a complex, urban, technological society all this would be more complicated: but technology can also make all these problems a lot easier to solve. In fact, we have not even begun to think about what our lives could be like if technology were really marshalled to fit human needs.",
+    "How many hours would we really need to work in order to maintain a functional society – that is, if we got rid of all the useless or destructive occupations like telemarketers, lawyers, prison guards, financial analysts, public relations experts, bureaucrats and politicians, and turn our best scientific minds away from working on space weaponry or stock market systems to mechanising away dangerous or annoying tasks like coal mining or cleaning the bathroom, and distribute the remaining work among everyone equally? Five hours a day? Four? Three? Two? Nobody knows because no one is even asking this kind of question. Anarchists think these are the very questions we should be asking."],
+   asks:["capitalism", "hours", "what-instead"]},
+  {key:"no",label:"No",sub:"It rewards effort",align:"against",
+   text:[
+    "Some of that is true. Effort matters, and some people who work hard do well.",
+    "What if we test that against a few cases? A nurse works nights and earns less than someone who moves money between accounts. A person who inherits property can collect rent for life without lifting a finger, while the person who cleans their building can’t afford to live near it. A farmer can work harder than anyone and still lose the farm to a bad harvest or a supermarket price cut.",
+    "Anarchists accept that people should enjoy what they’ve made. The objection is that the system rewards owning more than it rewards doing, and plenty of ownership comes from inheritance, luck or old theft such as {{commons|enclosure}} of common land."],
+   asks:["lazy", "what-instead", "commons"]},
+  {key:"unsure",label:"Not sure",sub:"Unfair in places, but not sure what’s better",align:"open",
+   text:[
+    "You see the problems, but every alternative you’ve heard of sounds worse. Fair enough. Most of the alternatives on offer ended in a state, a party and a police force.",
+    "Anarchists begin from the same doubt. They don’t offer a new boss. They ask what you’d keep if you could choose. Probably the parts where people look after each other and get on with useful things, and not the parts where a few people profit from everyone else’s need.",
+    "You don’t need a blueprint to start. How many hours of work would a decent life actually need? Much less than we work now, that’s for sure."],
+   asks:["hours", "what-instead"]}
+ ]
+},
+{
+ id:"children", short:"What we tell children", topic:"Moral principles",
+ q:"Do you really believe those things you tell your children (or that your parents told you)?",
+ after:["‘It doesn’t matter who started it.’ ‘Two wrongs don’t make a right.’ ‘Clean up your own mess.’ ‘Do unto others…’ ‘Don’t be mean to people just because they’re different.’ Perhaps we should decide whether we’re lying to our children when we tell them about right and wrong, or whether we’re willing to take our own injunctions seriously. …"],
+ options:[
+  {key:"yes",label:"Yes",sub:"I do",align:"with",
+   text:[
+    "If you take these moral principles to their logical conclusions, you arrive at Anarchism.",
+    "Take the principle that two wrongs don’t make a right. If you really took it seriously, that alone would knock away almost the entire basis for war and the criminal justice system. The same goes for sharing: we’re always telling children that they have to learn to share, to be considerate of each other’s needs, to help each other; then we go off into the real world where we assume that everyone is naturally selfish and competitive. But an Anarchist would point out: in fact, what we say to our children is right.",
+    "Pretty much every great worthwhile achievement in human history, every discovery or accomplishment that’s improved our lives, has been based on cooperation and {{mutualaid|mutual aid}}; even now, most of us spend more of our money on our friends and families than on ourselves; while likely as not there will always be competitive people in the world, there’s no reason why society has to be based on encouraging such behaviour, let alone making people compete over the basic necessities of life. That only serves the interests of people in power, who want us to live in fear of one another. That’s why Anarchists call for a society based not only on free association but mutual aid.",
+    "The fact is that most children grow up believing in Anarchist morality, and then gradually have to realise that the adult world doesn’t really work that way. That’s why so many become rebellious, or alienated, even suicidal as adolescents, and finally, resigned and bitter as adults; their only solace, often, being the ability to raise children of their own and pretend to them that the world is fair. But what if we really could start to build a world which really was at least founded on principles of justice? Wouldn’t that be the greatest gift to one’s children one could possibly give?"],
+   asks:["mutualaid", "competition"]},
+  {key:"no",label:"No",sub:"The world is tougher than that",align:"against",
+   text:[
+    "Plenty of parents say exactly that. They want their children to cope in a world that’s competitive and sometimes cruel.",
+    "Look at how you got through today, though. Someone built the road, someone grew the food, someone mended the pipes, someone looked after you the last time you were ill. Most of what keeps us alive is a long chain of strangers cooperating, and the fiercest competitor depends on it as much as anyone.",
+    "Anarchists ask whether we’ve mistaken a world built on competition for human nature. If the world is tough, a good deal of that is our own doing."],
+   asks:["competition", "mutualaid"]},
+  {key:"unsure",label:"Not sure",sub:"People say one thing and do another",align:"open",
+   text:[
+    "Most of us say one thing to children and do another at work, in traffic and online.",
+    "Anarchists think the gap does damage. Children grow up believing in fairness and sharing, then learn the adult world doesn’t work that way. Some turn rebellious or alienated, many end up resigned and bitter, and their one comfort is to raise children of their own and tell them the world is fair.",
+    "What if we took the gap seriously and tried to close it? Wouldn’t a world built at least on fairness be the best thing we could hand our children?"],
+   asks:["harm", "competition"]}
+ ]
+},
+{
+ id:"corrupt", short:"Are people corrupt?", topic:"Moral principles",
+ q:"Do you believe that human beings are fundamentally corrupt and evil?",
+ options:[
+  {key:"yes",label:"Yes",sub:"Deep down we’re selfish",align:"against",
+   text:[
+    "If you answered ‘yes’, then, well, it looks like you aren’t an Anarchist after all.",
+    "Anarchists turn that round. If people can’t be trusted, the last thing to do is give a few of them the army, the courts and the treasury. Your ruler is one of the corrupt ones too. The worse you think people are, the stronger the case against letting anyone rule.",
+    "This leaves the hard question of who guards the guards? Anarchists want to spread power so thinly that nobody can abuse much of it. Most people, in decent conditions, are decent."],
+   asks:["harm", "hobbes"]},
+  {key:"no",label:"No",sub:"People are mostly decent",align:"with",
+   text:[
+    "If you answered ‘no’, then chances are you already subscribe to 90% of Anarchist principles, and, likely as not, are living your life largely in accord with them.",
+    "Anarchists don’t say people are angels. They say that under ordinary circumstances people are about as reasonable and decent as they’re allowed to be, and that most can organise themselves without being told how.",
+    "‘Allowed to be’ matters. People are shaped by what they’re rewarded for, what they fear, and who has power over them. The same person can be generous with their mates and callous as a landlord.",
+    "The second assumption anarchists rely on is that power corrupts. Decent people become less decent when they can order others about and never answer for it."],
+   asks:["powercorrupts", "harm"]},
+  {key:"unsure",label:"Not sure",sub:"Some are, some aren’t",align:"open",
+   text:[
+    "Any workplace, school or family has a few kind people, a few awkward ones, and one or two who are quietly cruel.",
+    "Anarchists don’t deny it. Their question is what to do about it. One answer is to give a small group the power to command everyone else and hope they’re the good ones. Another is to spread power around so that no single person, kind or cruel, holds much of it.",
+    "Whatever the mix of people, the question is the same: how much power should one person hold?"],
+   asks:["harm", "powercorrupts"]}
+ ]
+},
+{
+ id:"ruled", short:"Born to rule?", topic:"Moral principles",
+ q:"Do you believe that certain sorts of people (women, people of colour, ordinary folk who are not rich or highly educated) are inferior, or less qualified, and destined to be ruled by their betters?",
+ options:[
+  {key:"yes",label:"Yes",sub:"Some people are born to rule",align:"against",
+   text:[
+    "Then this is where you and anarchism part company, and it’s worth knowing why. The idea that some people are born to rule and others to obey is one of the oldest arguments in history. It has been used to defend kings, slavery, empire, the subjection of women and the class system, each time by the people who gained from it.",
+    "Anarchists don’t accept it. Women, working people and the poor have run farms, ships, hospitals, factories and whole neighbourhoods, often while being told they couldn’t. Where they were kept out of power, force and law kept them there.",
+    "If you’d like to test your view, ask who told you which people were which, and who benefits from the answer, and what if you weren’t part of the group favoured by such rulers?"],
+   asks:["born-to-lead", "expertise"]},
+  {key:"no",label:"No",sub:"Nobody is born to rule",align:"with",
+   text:[
+    "Every time you treat another human with consideration and respect *in that way*, you are being an Anarchist. Every time you work out your differences with others by coming to reasonable compromise, listening to what everyone has to say rather than letting one person decide for everyone else, you are being an Anarchist.",
+    "Every time you have the opportunity to force someone to do something, but decide to appeal to their sense of reason or justice instead, you are being an Anarchist. The same goes for every time you share something with a friend, or decide who is going to do the dishes, or do anything at all with an eye to fairness."],
+   asks:["expertise"]},
+  {key:"unsure",label:"Not sure",sub:"Some people lead better",align:"open",
+   text:[
+    "Nobody thinks people are equally good at everything. Anarchists separate expertise from ruling over others. A person who is good at something may take the lead on that task, and others follow because they choose to. Ruling is when someone can make you obey whether you agree or not. Can you say no and walk away without being punished? If so, it’s leadership. If not, it’s rule."],
+   asks:["expertise", "born-to-lead"]}
+ ]
+},
+{
+ id:"scale", short:"Cities and countries", topic:"The big objection",
+ q:"Does that only work for small groups? Could it run a city, or a country? What about railways, hospitals and medical research?",
+ options:[
+  {key:"yes",label:"Yes",sub:"It could work at scale",align:"with",
+   text:[
+    "In fact, Anarchists have all sorts of different ideas and visions about how a complex society might manage itself. To explain them, though, would go far beyond the scope of a little introductory text like this. Suffice it to say, first of all, that a lot of people have spent a lot of time coming up with models for how a really democratic, healthy society might work; but second, and just as importantly, no Anarchist claims to have a perfect blueprint. The last thing we want is to impose prefab models on society anyway."],
+   asks:["federation", "barcelona"]},
+  {key:"no",label:"No",sub:"Big things need big government",align:"against",
+   text:[
+    "Now, you might object that all this is well and good as a way for small groups of people to get on with each other, but managing a city, or a country, is an entirely different matter. And of course there is something to this. Even if you decentralise society and put as much power as possible in the hands of small communities, there will still be plenty of things that need to be coordinated, from running railroads to deciding on directions for medical research. But just because something is complicated does not mean there is no way to do it democratically. It would just be complicated."],
+   asks:["federation", "nhs"]},
+  {key:"unsure",label:"Not sure",sub:"I can’t picture it",align:"open",
+   text:[
+    "The truth is we probably can’t even imagine half the problems that will come up when we try to create a democratic society; still, we’re confident that, human ingenuity being what it is, such problems can always be solved, so long as it is in the spirit of our basic principles – which are, in the final analysis, simply the principles of fundamental human decency."],
+   asks:["blueprint", "federation"]}
+ ]
+}
+
+];
+
+/* second look: asked after any reply the reader disagreed with or was unsure about */
+const RETHINK = {
+  queue:"Having read that, do you think people can organise themselves without being forced to?",
+  groups:"Having read that, do you think workplaces and communities could be run by agreement instead of orders?",
+  politicians:"Having read that, do you think we’d be better off with less power concentrated in fewer hands?",
+  economy:"Having read that, do you think a fairer way of organising the economy is possible?",
+  children:"Having read that, do you think a society built on sharing and fairness is possible?",
+  corrupt:"Having read that, do you think most people are decent enough to live without rulers?",
+  ruled:"Having read that, do you think nobody is born to rule?",
+  scale:"Having read that, do you think this could work beyond small groups?"
+};
+const SECOND = [
+  {key:'yes',label:"I'm persuaded"},
+  {key:'partly',label:'Partly'},
+  {key:'no',label:'No, I still disagree'}
+];
+
+const READING = [
+  "*The Conquest Of Bread*, Peter Kropotkin",
+  "*What Is Anarchist Communism*, Alexander Berkman",
+  "*Anarchy Works*, Peter Gelderloos",
+  "*Anarchy In Action*, Colin Ward"
+];
+
+/* ---------- helpers ---------- */
+const $ = (s, r) => (r || document).querySelector(s);
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const smart = s => s.replace(/(^|[\s(\[])'/g,'$1‘').replace(/'/g,'’');
+const fmt = s => smart(esc(s))
+  .replace(/\*([^*]+)\*/g,'<em>$1</em>')
+  .replace(/\{\{([\w-]+)\|([^}]+)\}\}/g,'<button class="term" type="button" data-p="$1">$2</button>');
+const plain = s => smart(esc(s));
+const pad = n => String(n).padStart(2,'0');
+const state = { view:-1, answers:{}, second:{} };
+const optOf = q => q.options.find(o => o.key === state.answers[q.id]);
+const needsSecond = q => { const o = optOf(q); return !!o && o.align !== 'with'; };
+const complete = q => !!optOf(q) && (!needsSecond(q) || !!state.second[q.id]);
+/* 1 = agrees with the anarchist reading, 0 = disagrees, 0.5 = undecided; a second look moves it towards 1 */
+function scoreOf(q){
+  const o = optOf(q); if(!o) return 0;
+  const base = o.align === 'with' ? 1 : o.align === 'open' ? 0.5 : 0;
+  const s = state.second[q.id];
+  if(!s || o.align === 'with') return base;
+  return s === 'yes' ? 1 : s === 'partly' ? base + (1 - base) / 2 : base;
+}
+let stack = [];
+let lastTrigger = null;
+const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- views ---------- */
+function asksHTML(ids){
+  if(!ids || !ids.length) return '';
+  return '<section class="asks"><p class="asks__label">Questions this raises</p><ul class="asklist">' +
+    ids.map(id => '<li><button type="button" class="ask" data-p="' + id + '">' + plain(P[id].t) + '</button></li>').join('') +
+    '</ul></section>';
+}
+function introHTML(){
+  return '<p class="eyebrow">A short test in eight questions</p>' +
+  '<h1 class="display" id="view-title" tabindex="-1">Are you an anarchist?</h1>' +
+  '<p class="lede">' + plain("Chances are you’ve already heard what anarchists believe, and chances are most of it is nonsense. You may already be an anarchist in some areas. Here are eight questions from ordinary life that will let you know how much of an anarchist you already are.") + '</p>' +
+  '<div class="prose">' +
+    '<p>' + fmt("Whatever you pick, whether yes, no or not sure, there’s a reply written for it. Words with a pink highlight open a short side note. Each reply ends with the bigger questions it raises. You can change an answer at any point to see where another path leads.") + '</p>' +
+    '<p>' + fmt("Anarchists are people who believe human beings can behave reasonably without being forced to. It’s a simple idea, and the rich and powerful have always found it extremely dangerous.") + '</p>' +
+  '</div>' +
+  '<div class="asks"><ul class="asklist"><li><button type="button" class="ask" data-p="meaning">' + plain("What does 'anarchist' actually mean?") + '</button></li></ul></div>' +
+  '<div class="nav"><span></span><button type="button" class="btn btn--primary" data-act="begin">Begin</button></div>' +
+  '<p class="small" style="margin-top:2rem">' + fmt("This text is based on {{graeber|David Graeber}}’s article of the same name, adapted and expanded into a choose your own anarchism game. Additional paths and texts, as well as a questions section was added for context. There’s no pass or fail mark in this test. It is as accurate as you are honest about the answers.") + '</p>'; 
+}
+function rethinkHTML(q, opt){
+  if(opt.align === 'with') return '';
+  const pick = state.second[q.id];
+  return '<section class="rethink" aria-label="A second look"><p class="eyebrow">A second look</p>' +
+    '<p class="rethink__q">' + plain(RETHINK[q.id]) + '</p>' +
+    '<div class="options" role="group" aria-label="Your second answer">' +
+    SECOND.map(s => '<button type="button" class="opt" data-act="second" data-key="' + s.key + '" aria-pressed="' + (s.key === pick) + '">' +
+      '<span class="opt__label">' + plain(s.label) + '</span></button>').join('') +
+    '</div></section>';
+}
+function questionHTML(i){
+  const q = QUESTIONS[i], n = QUESTIONS.length, pick = state.answers[q.id];
+  const opt = q.options.find(o => o.key === pick);
+  let h = '<p class="eyebrow">' + pad(i+1) + ' / ' + pad(n) + ' &middot; ' + esc(q.topic) + '</p>' +
+    (q.before ? '<div class="prose" style="margin:0 0 1.5rem">' + q.before.map(p => '<p>' + fmt(p) + '</p>').join('') + '</div>' : '') +
+    '<h2 class="q" id="view-title" tabindex="-1">' + fmt(q.q) + '</h2>' +
+    (q.after ? '<div class="prose">' + q.after.map(p => '<p>' + fmt(p) + '</p>').join('') + '</div>' : '') +
+    '<div class="options" role="group" aria-label="Your answer">' +
+    q.options.map(o => '<button type="button" class="opt" data-act="answer" data-key="' + o.key + '" aria-pressed="' + (o.key === pick) + '">' +
+      '<span class="opt__label">' + esc(o.label) + '</span><span class="opt__sub">' + plain(o.sub) + '</span></button>').join('') +
+    '</div>';
+  if(opt){
+    h += '<section class="reply" id="reply" aria-live="polite"><p class="eyebrow">Your answer: ' + esc(opt.label) + '</p>' +
+      '<div class="passage">' + opt.text.map(p => '<p>' + fmt(p) + '</p>').join('') + '</div>' +
+      asksHTML(opt.asks) + rethinkHTML(q, opt) + '</section>';
+  } else {
+    h += '<p class="hint">Pick an answer to read the reply. You can change it afterwards to see where the other paths go.</p>';
+  }
+  h += '<div class="nav"><button type="button" class="btn" data-act="back">Back</button>' +
+    '<button type="button" class="btn btn--primary" data-act="next"' + (complete(q) ? '' : ' disabled') + '>' +
+    (i === n-1 ? 'See where you landed' : 'Next question') + '</button></div>';
+  return h;
+}
+function percent(){
+  const sum = QUESTIONS.reduce((a, q) => a + scoreOf(q), 0);
+  return Math.round(sum / QUESTIONS.length * 100);
+}
+function endHTML(){
+  const pc = percent(), n = QUESTIONS.length;
+  let head, body;
+  if(pc === 100){
+    head = "Absolute anarchist";
+    body = "Every answer you gave matches the anarchist position, whether you would have used that word before to describe yourself or not. The harder part is the practical detail, and the side notes and the reading list below are the place to start.";
+  } else if(pc > 50){
+    head = "Closer than you may have thought";
+    body = "Most of your answers match the anarchist position, whether you started there or got there after careful consideration. That doesn’t make you a card-carrying anarchist. It suggests you already live by fairness, consent and mutual aid, and that the gap between you and anarchists is smaller than you may have previously realised.";
+  } else if(pc > 0){
+    head = "You are still somewhat anarchist";
+    body = "Some of your answers match the anarchist position, even where the replies didn’t win you round. Pick the question where you disagreed most, change your answer, and read the side notes on that path. You may want to re-examine the anarchist ideals you didn’t agree with, but whatever conclusions you come to, anarchists would rather you argue back than agree to be polite.";
+  } else {
+    head = "Not this time";
+    body = "You disagreed with the anarchist case on every question, even after considering them further. That’s a fair place to argue from. We’ve either failed to make our case, or – at least for now – you have decided that a world without rulers isn’t something you think is possible.";
+  }
+  const meter = QUESTIONS.map(q => '<i><b style="width:' + Math.round(scoreOf(q) * 100) + '%"></b></i>').join('');
+  const rows = QUESTIONS.map((q, i) => {
+    const opt = optOf(q), s = scoreOf(q), sec = state.second[q.id];
+    const cls = s === 1 ? 'chip chip--with' : s === 0 ? 'chip chip--against' : 'chip';
+    const lab = s === 1 ? 'Agrees' : s === 0 ? 'Disagrees' : 'Partly';
+    const second = sec ? '. After reading: ' + SECOND.find(x => x.key === sec).label.toLowerCase().replace("i'm persuaded", 'persuaded') : '';
+    return '<li><button type="button" class="row" data-act="jump" data-i="' + i + '"><span class="row__q">' + plain(q.short) +
+      '</span><span class="row__a">You said: ' + esc(opt.label) + ', ' + plain(opt.sub.charAt(0).toLowerCase() + opt.sub.slice(1)) + plain(second) +
+      '</span><span class="' + cls + '">' + lab + '</span></button></li>';
+  }).join('');
+  let extra = '';
+  if(state.answers.ruled === 'yes' && scoreOf(QUESTIONS.find(q => q.id === 'ruled')) === 0){
+    extra = '<p>' + plain("On the question of who is born to rule, you and anarchism part company completely. Go back and read the side notes on that path.") + '</p>';
+  }
+  return '<p class="eyebrow">Where you landed</p>' +
+    '<h2 class="display" id="view-title" tabindex="-1" style="font-size:clamp(1.3rem,5vw,1.9rem);text-transform:uppercase">' + plain(head) + '</h2>' +
+    '<p class="score" aria-label="You are ' + pc + ' per cent anarchist"><span class="score__n">' + pc + '%</span><span class="score__t">anarchist</span></p>' +
+    '<div class="meter" aria-hidden="true">' + meter + '</div>' +
+    '<div class="prose"><p>' + plain(body) + '</p>' + extra +
+    '<p>' + plain("Each question counts for an eighth. Agreeing scores in full, being unsure scores half, and disagreeing scores nothing. If a reply changed your mind, the question moves towards full marks. Treat the number as a conversation starter, not a verdict. Tap any row to change an answer.") + '</p>' +
+    '<p>' + plain("However you answered, anarchism isn’t a creed you pass or fail. It’s a habit of asking whether one person should hold power over another, and a way of seeing how power is shared or hoarded.") + '</p>' +
+    '<p>' + plain("If some of your answers were anarchist and some weren’t, that’s the normal result. Go back to the question where you disagreed most, change your answer, and see where that path leads. Anarchists would rather you argue back than agree to be polite.") + '</p></div>' +
+    '<ul class="recap">' + rows + '</ul>' +
+    '<section class="asks" style="margin-top:2.5rem"><p class="asks__label">Keep reading</p><ul class="reading">' +
+    READING.map(r => '<li>' + fmt(r) + '</li>').join('') + '</ul></section>' +
+    '<div class="nav"><button type="button" class="btn" data-act="back">Back</button><button type="button" class="btn btn--primary" data-act="restart">Start again</button></div>'; 
+}
+
+function renderProgress(){
+  const n = QUESTIONS.length;
+  $('#progress').innerHTML = QUESTIONS.map((q, i) => {
+    const done = complete(q), cur = state.view === i;
+    return '<button type="button" class="seg' + (done ? ' is-done' : '') + (cur ? ' is-cur' : '') + '" data-act="jump" data-i="' + i +
+      '" aria-label="Question ' + (i+1) + (done ? ', answered' : '') + '"' + ((done || cur) ? '' : ' disabled') + (cur ? ' aria-current="step"' : '') + '></button>';
+  }).join('');
+  $('#where').textContent = state.view < 0 ? 'Start' : state.view >= n ? 'Result' : 'Question ' + (state.view+1) + ' of ' + n;
+}
+function render(){
+  const n = QUESTIONS.length, main = $('#main');
+  renderProgress();
+  main.innerHTML = state.view < 0 ? introHTML() : state.view >= n ? endHTML() : questionHTML(state.view);
+  setMastH();
+}
+function go(v){
+  state.view = v;
+  render();
+  window.scrollTo(0, 0);
+  const t = $('#view-title');
+  if(t) t.focus({preventScroll:true});
+}
+
+/* ---------- side-note sheet ---------- */
+const sheet = $('#sheet'), panel = $('#panel');
+function drawSheet(){
+  const id = stack[stack.length-1], p = P[id];
+  panel.innerHTML =
+    '<div class="sheet__top"><span class="sheet__tag">Side note</span><span class="sheet__btns">' +
+    (stack.length > 1 ? '<button type="button" class="mini" data-act="sheetback">Back</button>' : '') +
+    '<button type="button" class="mini" data-act="close" id="closeBtn">Close</button></span></div>' +
+    '<h3 class="sheet__title" id="sheetTitle">' + plain(p.t) + '</h3>' +
+    '<div class="sheet__body">' + p.b.map(x => '<p>' + fmt(x) + '</p>').join('') + '</div>' +
+    asksHTML(p.more);
+  panel.scrollTop = 0;
+}
+function openSheet(id, trigger){
+  if(!P[id]) return;
+  if(sheet.hidden){ stack = []; lastTrigger = trigger; }
+  stack.push(id);
+  drawSheet();
+  sheet.hidden = false;
+  document.body.style.overflow = 'hidden';
+  const c = $('#closeBtn'); if(c) c.focus();
+}
+function closeSheet(){
+  sheet.hidden = true;
+  document.body.style.overflow = '';
+  stack = [];
+  if(lastTrigger && document.contains(lastTrigger)) lastTrigger.focus({preventScroll:true});
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  if(e.target === sheet){ closeSheet(); return; }
+  const t = e.target.closest('[data-p],[data-act]');
+  if(!t) return;
+  if(t.dataset.p){ openSheet(t.dataset.p, t); return; }
+  const a = t.dataset.act, n = QUESTIONS.length;
+  if(a === 'begin') go(0);
+  else if(a === 'next') go(state.view + 1);
+  else if(a === 'back') go(state.view - 1);
+  else if(a === 'jump') go(parseInt(t.dataset.i, 10));
+  else if(a === 'restart'){ state.answers = {}; state.second = {}; go(-1); }
+  else if(a === 'close') closeSheet();
+  else if(a === 'theme'){ const next = isDark() ? 'light' : 'dark'; setTheme(next); try{ localStorage.setItem('aya-theme', next); }catch(err){} }
+  else if(a === 'sheetback'){ stack.pop(); drawSheet(); const c = $('#closeBtn'); if(c) c.focus(); }
+  else if(a === 'second'){
+    const q = QUESTIONS[state.view];
+    state.second[q.id] = t.dataset.key;
+    const y = window.scrollY;
+    render();
+    window.scrollTo(0, y);
+    const sel = $('.rethink .opt[aria-pressed="true"]'); if(sel) sel.focus({preventScroll:true});
+  }
+  else if(a === 'answer'){
+    const q = QUESTIONS[state.view];
+    const first = !state.answers[q.id];
+    if(state.answers[q.id] !== t.dataset.key) delete state.second[q.id];
+    state.answers[q.id] = t.dataset.key;
+    render();
+    const sel = $('.opt[aria-pressed="true"]'); if(sel) sel.focus({preventScroll:true});
+    const r = $('#reply');
+    if(r) r.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: first ? 'start' : 'nearest'});
+  }
+});
+document.addEventListener('keydown', e => {
+  if(sheet.hidden) return;
+  if(e.key === 'Escape'){ closeSheet(); return; }
+  if(e.key === 'Tab'){
+    const f = panel.querySelectorAll('button');
+    if(!f.length) return;
+    const first = f[0], last = f[f.length-1];
+    if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  }
+});
+
+/* ---------- theme ---------- */
+const root = document.documentElement;
+const isDark = () => root.getAttribute('data-theme') === 'dark' ||
+  (root.getAttribute('data-theme') !== 'light' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+function setTheme(t){
+  root.setAttribute('data-theme', t);
+  syncThemeBtn();
+}
+function syncThemeBtn(){
+  const b = $('#themeBtn'), dark = isDark();
+  b.textContent = dark ? 'Light theme' : 'Dark theme';
+  b.setAttribute('aria-label', dark ? 'Switch to the light theme' : 'Switch to the dark theme');
+}
+try{ const saved = localStorage.getItem('aya-theme'); if(saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved); }catch(err){}
+syncThemeBtn();
+/* keep scrolled-to content clear of the sticky masthead */
+function setMastH(){ const m = $('.mast'); if(m) root.style.setProperty('--mast-h', m.offsetHeight + 'px'); }
+setMastH(); window.addEventListener('resize', setMastH);
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(setMastH);
+
+render();
+</script>
+
+</body></html>
